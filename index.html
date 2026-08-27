@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Telegram Report Center</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#050505;color:#eee;font-family:Arial,sans-serif}
+.screen{min-height:100vh;display:none;align-items:center;justify-content:center;padding:20px}.active{display:flex}
+.card{width:min(480px,100%);background:#101010;border:1px solid #1f8f4c;border-radius:18px;padding:24px;box-shadow:0 0 30px #003b1b}
+h1{margin-top:0;color:#32e875}.muted{color:#999;font-size:13px}
+input,textarea{width:100%;margin:8px 0 14px;padding:13px;border-radius:10px;border:1px solid #333;background:#080808;color:#fff;outline:none}
+input:focus,textarea:focus{border-color:#32e875}button{border:0;border-radius:10px;padding:12px 18px;font-weight:bold;cursor:pointer}
+.primary{background:#22c55e;color:#001b09}.danger{background:#dc2626;color:white}.secondary{background:#222;color:#ddd}
+#intro{position:fixed;inset:0;background:#000;z-index:5;display:none}
+#intro video{width:100%;height:100%;object-fit:cover}
+#skip{position:absolute;right:18px;bottom:18px;background:#fff;color:#000}
+.row{display:flex;gap:10px}.row>*{flex:1}.status{padding:12px;border-radius:10px;background:#080808;border:1px solid #333;margin:10px 0}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#22c55e;margin-right:7px}
+.log{height:130px;overflow:auto;background:#020202;border:1px solid #222;padding:10px;font:12px monospace;color:#67f59a}
+.warning{color:#ff6b6b;font-size:12px}
+</style>
+</head>
+<body>
+
+<section id="login" class="screen active">
+  <div class="card">
+    <h1>ALGA • REPORT</h1>
+    <p class="muted">PASSWORD</p>
+    <input id="pw" type="password" placeholder="Password">
+    <button class="primary" onclick="login()">MASUK</button>
+    <p id="loginMsg" class="warning"></p>
+  </div>
+</section>
+
+<div id="intro">
+  <!-- Ganti src dengan video anime milikmu sendiri -->
+  <video id="animeVideo" autoplay muted playsinline>
+    <source src="https://files.catbox.moe/4mpg7p.mp4" type="video/mp4">
+  </video>
+  <button id="skip" onclick="showApp()">SKIP</button>
+</div>
+
+<section id="app" class="screen">
+<div class="card">
+  <h1>⚠️REPORT TELEGRAM⚠️</h1>
+  <p class="muted">Pengajuan laporan resmi</p>
+
+  <label>Username Target</label>
+  <input id="username" placeholder="@username">
+
+  <label>Link Target</label>
+  <input id="link" placeholder="https://t.me/...">
+
+  <label>Report Message</label>
+  <textarea id="message" rows="4" placeholder=""></textarea>
+
+  <label>Jumlah Pengajuan</label>
+  <input id="count" type="number" min="1" max="1" value="1">
+
+  <div class="status"><span class="dot"></span><b>Status:</b> siap mengajukan</div>
+
+  <div class="row">
+    <button class="primary" onclick="submitReport()">AJUKAN</button>
+    <button class="secondary" onclick="openOfficial()">BUKA TELEGRAM</button>
+  </div>
+
+  <p class="warning"></p>
+
+  <h3>Monitoring</h3>
+  <div id="log" class="log">[SYSTEM] Ready...</div>
+</div>
+</section>
+
+<audio id="music" loop>
+  <source src="https://files.catbox.moe/4mpg7p.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const $=id=>document.getElementById(id);
+
+function login(){
+  if($('pw').value==='ALGA'){
+    $('login').classList.remove('active');
+    $('intro').style.display='block';
+    $('animeVideo').play().catch(()=>{});
+    $('music').play().catch(()=>{});
+  }else $('loginMsg').textContent='Password salah.';
+}
+
+$('animeVideo').addEventListener('ended',showApp);
+
+function showApp(){
+  $('intro').style.display='none';
+  $('app').classList.add('active');
+  $('music').play().catch(()=>{});
+}
+
+function log(t){
+  const box=$('log');
+  box.innerHTML += '\\n['+new Date().toLocaleTimeString()+'] '+t;
+  box.scrollTop=box.scrollHeight;
+}
+
+function submitReport(){
+  const u=$('username').value.trim();
+  const l=$('link').value.trim();
+  const m=$('message').value.trim();
+
+  if(!u || !l || !m){
+    log('ERROR: lengkapi username, link, dan pesan.');
+    return;
+  }
+
+  log('Membuka jalur pengajuan resmi...');
+  setTimeout(()=>log('INFO: data laporan siap diperiksa.'),600);
+  setTimeout(()=>log('INFO: pengiriman otomatis dinonaktifkan untuk mencegah spam.'),1200);
+  setTimeout(()=>log('OK: gunakan formulir/laporan resmi Telegram untuk mengirim laporan.'),1800);
+}
+
+function openOfficial(){
+  window.open('https://telegram.org/support','_blank');
+}
+</script>
+</body>
+</html>
